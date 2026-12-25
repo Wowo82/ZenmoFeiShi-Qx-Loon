@@ -1,0 +1,924 @@
+{
+  "plugins": [
+    {
+      "plugin": "Cwkj.plugin",
+      "name": "畅玩空间",
+      "source": "Cwkj.snippet",
+      "rules": 0,
+      "rewrites": 2,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 1,
+      "files": []
+    },
+    {
+      "plugin": "Didichuxing.plugin",
+      "name": "滴滴出行",
+      "source": "Didichuxing.snippet",
+      "rules": 16,
+      "rewrites": 24,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 19,
+      "files": []
+    },
+    {
+      "plugin": "HP.plugin",
+      "name": "虎扑净化",
+      "source": "HP.snippet",
+      "rules": 0,
+      "rewrites": 11,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 1,
+      "files": []
+    },
+    {
+      "plugin": "Keep.plugin",
+      "name": "Keep净化",
+      "source": "Keep.snippet",
+      "rules": 2,
+      "rewrites": 9,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 3,
+      "files": []
+    },
+    {
+      "plugin": "KuAn.plugin",
+      "name": "酷安全面净化",
+      "source": "KuAn.snippet",
+      "rules": 0,
+      "rewrites": 6,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 1,
+      "files": []
+    },
+    {
+      "plugin": "MT.plugin",
+      "name": "美团App 12.67.403",
+      "source": "MT.snippet",
+      "rules": 46,
+      "rewrites": 2,
+      "scripts": 8,
+      "has_cron": false,
+      "mitm": 7,
+      "files": [
+        "MT.js"
+      ]
+    },
+    {
+      "plugin": "Pinduoduo.plugin",
+      "name": "拼多多净化底栏与弹窗",
+      "source": "Pinduoduo.snippet",
+      "rules": 18,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": false,
+      "mitm": 1,
+      "files": [
+        "Pinduoduo.js"
+      ]
+    },
+    {
+      "plugin": "SF.plugin",
+      "name": "顺丰app净化",
+      "source": "SF.snippet",
+      "rules": 0,
+      "rewrites": 4,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 2,
+      "files": []
+    },
+    {
+      "plugin": "Smzdm.plugin",
+      "name": "什么值得买净化",
+      "source": "Smzdm.snippet",
+      "rules": 0,
+      "rewrites": 13,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 10,
+      "files": []
+    },
+    {
+      "plugin": "Soul.plugin",
+      "name": "Soul净化",
+      "source": "Soul.snippet",
+      "rules": 0,
+      "rewrites": 18,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 18,
+      "files": []
+    },
+    {
+      "plugin": "T3.plugin",
+      "name": "T3出行",
+      "source": "T3.snippet",
+      "rules": 0,
+      "rewrites": 16,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 5,
+      "files": []
+    },
+    {
+      "plugin": "TB.plugin",
+      "name": "贴吧净化",
+      "source": "TB.snippet",
+      "rules": 2,
+      "rewrites": 7,
+      "scripts": 2,
+      "has_cron": false,
+      "mitm": 2,
+      "files": []
+    },
+    {
+      "plugin": "TH.plugin",
+      "name": "途虎养车净化",
+      "source": "TH.snippet",
+      "rules": 0,
+      "rewrites": 7,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 2,
+      "files": []
+    },
+    {
+      "plugin": "TilingSales_ad_remove.plugin",
+      "name": "瓜子影视净化",
+      "source": "TilingSales_ad_remove.snippet",
+      "rules": 0,
+      "rewrites": 17,
+      "scripts": 6,
+      "has_cron": false,
+      "mitm": 13,
+      "files": [
+        "TilingSales_getNav.js"
+      ]
+    },
+    {
+      "plugin": "TxvideoAD.plugin",
+      "name": "腾讯视频净化",
+      "source": "TxvideoAD.snippet",
+      "rules": 2,
+      "rewrites": 0,
+      "scripts": 5,
+      "has_cron": false,
+      "mitm": 4,
+      "files": [
+        "Txvideoad.js"
+      ]
+    },
+    {
+      "plugin": "WB.plugin",
+      "name": "微博净化Qx版",
+      "source": "WB.snippet",
+      "rules": 5,
+      "rewrites": 25,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 1,
+      "files": []
+    },
+    {
+      "plugin": "WxPureDominion.plugin",
+      "name": "WxPureDominion",
+      "source": "WxPureDominion.snippet",
+      "rules": 0,
+      "rewrites": 32,
+      "scripts": 2,
+      "has_cron": false,
+      "mitm": 8,
+      "files": [
+        "MeiTuanNoAd.js"
+      ]
+    },
+    {
+      "plugin": "XClean.plugin",
+      "name": "XClean",
+      "source": "XClean.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": false,
+      "mitm": 2,
+      "files": [
+        "XClean.js"
+      ]
+    },
+    {
+      "plugin": "Youtube.plugin",
+      "name": "YouTube 自动增强",
+      "source": "Youtube.snippet",
+      "rules": 0,
+      "rewrites": 6,
+      "scripts": 7,
+      "has_cron": false,
+      "mitm": 5,
+      "files": [
+        "yt-auto-header.js",
+        "yt-auto-request.js",
+        "yt-auto-response.js"
+      ]
+    },
+    {
+      "plugin": "bili_view_ad_rewrite.plugin",
+      "name": "B站gRPC数据包净化",
+      "source": "bili_view_ad_rewrite.snippet",
+      "rules": 0,
+      "rewrites": 5,
+      "scripts": 5,
+      "has_cron": false,
+      "mitm": 2,
+      "files": [
+        "bili_view_ad.js"
+      ]
+    },
+    {
+      "plugin": "cmcc-ad-clean.plugin",
+      "name": "中国移动 App 净化",
+      "source": "cmcc-ad-clean.snippet",
+      "rules": 0,
+      "rewrites": 3,
+      "scripts": 1,
+      "has_cron": false,
+      "mitm": 2,
+      "files": [
+        "cmcc-ad-clean.js"
+      ]
+    },
+    {
+      "plugin": "helloobike.plugin",
+      "name": "哈啰净化",
+      "source": "helloobike.snippet",
+      "rules": 0,
+      "rewrites": 4,
+      "scripts": 5,
+      "has_cron": false,
+      "mitm": 10,
+      "files": [
+        "easybike-ad.js"
+      ]
+    },
+    {
+      "plugin": "hlwxx_remove_ads.plugin",
+      "name": "黑料不打烊净化",
+      "source": "hlwxx_remove_ads.snippet",
+      "rules": 0,
+      "rewrites": 16,
+      "scripts": 3,
+      "has_cron": false,
+      "mitm": 20,
+      "files": [
+        "hlwxx_remove_ads.js"
+      ]
+    },
+    {
+      "plugin": "mgtv_vip.plugin",
+      "name": "芒果tv解锁会员",
+      "source": "mgtv_vip.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": false,
+      "mitm": 1,
+      "files": [
+        "mgtv_vip.js"
+      ]
+    },
+    {
+      "plugin": "migu_vip_share.plugin",
+      "name": "咪咕视频解锁会员",
+      "source": "migu_vip_share.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": false,
+      "mitm": 2,
+      "files": [
+        "migu_vip.js"
+      ]
+    },
+    {
+      "plugin": "txsports-ad-clean.plugin",
+      "name": "腾讯体育净化",
+      "source": "txsports-ad-clean.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 8,
+      "has_cron": false,
+      "mitm": 4,
+      "files": [
+        "txsports-ad-clean.js"
+      ]
+    },
+    {
+      "plugin": "xTerm256.plugin",
+      "name": "xTerm256",
+      "source": "xTerm256.snippet",
+      "rules": 0,
+      "rewrites": 1,
+      "scripts": 0,
+      "has_cron": false,
+      "mitm": 1,
+      "files": []
+    },
+    {
+      "plugin": "xhey-ad-clean.plugin",
+      "name": "XCamera广告净化合集",
+      "source": "xhey-ad-clean.snippet",
+      "rules": 0,
+      "rewrites": 15,
+      "scripts": 2,
+      "has_cron": false,
+      "mitm": 23,
+      "files": [
+        "xhey-ad-clean.js"
+      ]
+    },
+    {
+      "plugin": "xzimu-unlock.plugin",
+      "name": "X字幕 (xzimu) 无限翻译次数",
+      "source": "xzimu-unlock.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 4,
+      "has_cron": false,
+      "mitm": 2,
+      "files": [
+        "xzimu-unlock.js"
+      ]
+    },
+    {
+      "plugin": "alittle.plugin",
+      "name": "一点点奶茶签到",
+      "source": "docs/qx/alittle.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "alittle_sign.js"
+      ]
+    },
+    {
+      "plugin": "bpzj.plugin",
+      "name": "表盘专辑 解锁会员",
+      "source": "docs/qx/bpzj.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": false,
+      "mitm": 1,
+      "files": [
+        "BPZJ.js"
+      ]
+    },
+    {
+      "plugin": "calshot.plugin",
+      "name": "CalShot 每日打卡",
+      "source": "docs/qx/calshot.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "CalShot.js"
+      ]
+    },
+    {
+      "plugin": "cmcc-sign.plugin",
+      "name": "中国移动签到",
+      "source": "docs/qx/cmcc-sign.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 6,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "cmcc_sign.js"
+      ]
+    },
+    {
+      "plugin": "guoquan.plugin",
+      "name": "锅圈食汇 签到与积分任务",
+      "source": "docs/qx/guoquan.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "GQSH.js"
+      ]
+    },
+    {
+      "plugin": "gyrfalcon.plugin",
+      "name": "GyrfalconVPN 解锁 VIP 节点",
+      "source": "docs/qx/gyrfalcon.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": false,
+      "mitm": 1,
+      "files": [
+        "gyrfalcon_unlock.js"
+      ]
+    },
+    {
+      "plugin": "hongze.plugin",
+      "name": "洪泽论坛 签到（多账号）",
+      "source": "docs/qx/hongze.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "hongze.js"
+      ]
+    },
+    {
+      "plugin": "laichong.plugin",
+      "name": "莱充 签到与视频任务",
+      "source": "docs/qx/laichong.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "LaiChong.js"
+      ]
+    },
+    {
+      "plugin": "laoniangjiu.plugin",
+      "name": "老娘舅中式快餐 签到与积分商城",
+      "source": "docs/qx/laoniangjiu.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "laoniangjiu.js"
+      ]
+    },
+    {
+      "plugin": "lbx.plugin",
+      "name": "老百姓大药房 签到",
+      "source": "docs/qx/lbx.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "LKXDYF.js"
+      ]
+    },
+    {
+      "plugin": "midea.plugin",
+      "name": "美的服务签到",
+      "source": "docs/qx/midea.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "midea.js"
+      ]
+    },
+    {
+      "plugin": "mixc.plugin",
+      "name": "一点万象 签到",
+      "source": "docs/qx/mixc.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "mixc_signin.js"
+      ]
+    },
+    {
+      "plugin": "mlnb.plugin",
+      "name": "茉莉奶白",
+      "source": "docs/qx/mlnb.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "mlnb.js"
+      ]
+    },
+    {
+      "plugin": "mtb.plugin",
+      "name": "磨题帮 解锁会员",
+      "source": "docs/qx/mtb.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": false,
+      "mitm": 1,
+      "files": [
+        "MTB.js"
+      ]
+    },
+    {
+      "plugin": "ncxs.plugin",
+      "name": "奶茶先生",
+      "source": "docs/qx/ncxs.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "ncxs.js"
+      ]
+    },
+    {
+      "plugin": "nio.plugin",
+      "name": "蔚来 签到与惊喜商城",
+      "source": "docs/qx/nio.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "NIO.js"
+      ]
+    },
+    {
+      "plugin": "nodeseek.plugin",
+      "name": "NS论坛 签到",
+      "source": "docs/qx/nodeseek.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "Nodeseek_NsCheckin.js"
+      ]
+    },
+    {
+      "plugin": "pdddk.plugin",
+      "name": "拼多多打卡（自动获取 CK）",
+      "source": "docs/qx/pdddk.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": true,
+      "mitm": 3,
+      "files": [
+        "pdddk.js"
+      ]
+    },
+    {
+      "plugin": "pingme.plugin",
+      "name": "PingMe 签到+视频奖励",
+      "source": "docs/qx/pingme.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "pingme.js"
+      ]
+    },
+    {
+      "plugin": "qqmusic.plugin",
+      "name": "QQ音乐 签到与金币领奖",
+      "source": "docs/qx/qqmusic.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "qqmusic.js"
+      ]
+    },
+    {
+      "plugin": "suileyoo.plugin",
+      "name": "随乐游 签到",
+      "source": "docs/qx/suileyoo.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "SLY.js"
+      ]
+    },
+    {
+      "plugin": "t3cx.plugin",
+      "name": "T3打车 签到与福气任务",
+      "source": "docs/qx/t3cx.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "t3.js"
+      ]
+    },
+    {
+      "plugin": "teld.plugin",
+      "name": "特来电签到",
+      "source": "docs/qx/teld.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "teld.js"
+      ]
+    },
+    {
+      "plugin": "wetalk.plugin",
+      "name": "WeTalk 签到与视频奖励",
+      "source": "docs/qx/wetalk.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "wetalk.js"
+      ]
+    },
+    {
+      "plugin": "wxnwhchd.plugin",
+      "name": "皖小能/芜湖充换电 签到",
+      "source": "docs/qx/wxnwhchd.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "wxnwhchd.js"
+      ]
+    },
+    {
+      "plugin": "wytc.plugin",
+      "name": "芜优停车 签到与积分任务",
+      "source": "docs/qx/wytc.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "wytc.js"
+      ]
+    },
+    {
+      "plugin": "xxcd.plugin",
+      "name": "星星充电 签到与任务",
+      "source": "docs/qx/xxcd.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "XXCD.js"
+      ]
+    },
+    {
+      "plugin": "ymxk.plugin",
+      "name": "悦马星空 签到",
+      "source": "docs/qx/ymxk.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 4,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "ymxk.js"
+      ]
+    },
+    {
+      "plugin": "TaskHotBiliVideo.plugin",
+      "name": "bilibili星榜",
+      "source": "TaskHotBiliVideo.js",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 0,
+      "has_cron": true,
+      "mitm": 0,
+      "files": []
+    }
+  ],
+  "scripts": [
+    {
+      "file": "BPZJ.js",
+      "size": 11363
+    },
+    {
+      "file": "CalShot.js",
+      "size": 10294
+    },
+    {
+      "file": "GQSH.js",
+      "size": 78914
+    },
+    {
+      "file": "LKXDYF.js",
+      "size": 9790
+    },
+    {
+      "file": "LaiChong.js",
+      "size": 18728
+    },
+    {
+      "file": "MT.js",
+      "size": 12637
+    },
+    {
+      "file": "MTB.js",
+      "size": 8417
+    },
+    {
+      "file": "MeiTuanNoAd.js",
+      "size": 8565
+    },
+    {
+      "file": "NIO.js",
+      "size": 13840
+    },
+    {
+      "file": "Nodeseek_NsCheckin.js",
+      "size": 12995
+    },
+    {
+      "file": "Pinduoduo.js",
+      "size": 10831
+    },
+    {
+      "file": "SLY.js",
+      "size": 10086
+    },
+    {
+      "file": "TaskHotBiliVideo.js",
+      "size": 10173
+    },
+    {
+      "file": "TilingSales_getNav.js",
+      "size": 131598
+    },
+    {
+      "file": "Txvideoad.js",
+      "size": 40176
+    },
+    {
+      "file": "XClean.js",
+      "size": 207368
+    },
+    {
+      "file": "XXCD.js",
+      "size": 35646
+    },
+    {
+      "file": "alittle_sign.js",
+      "size": 34358
+    },
+    {
+      "file": "bili_view_ad.js",
+      "size": 65948
+    },
+    {
+      "file": "cmcc-ad-clean.js",
+      "size": 27225
+    },
+    {
+      "file": "cmcc_sign.js",
+      "size": 45385
+    },
+    {
+      "file": "easybike-ad.js",
+      "size": 128705
+    },
+    {
+      "file": "gyrfalcon_unlock.js",
+      "size": 15575
+    },
+    {
+      "file": "hlwxx_remove_ads.js",
+      "size": 18047
+    },
+    {
+      "file": "hongze.js",
+      "size": 11381
+    },
+    {
+      "file": "laoniangjiu.js",
+      "size": 22218
+    },
+    {
+      "file": "mgtv_vip.js",
+      "size": 8254
+    },
+    {
+      "file": "midea.js",
+      "size": 24241
+    },
+    {
+      "file": "migu_vip.js",
+      "size": 10403
+    },
+    {
+      "file": "mixc_signin.js",
+      "size": 21386
+    },
+    {
+      "file": "mlnb.js",
+      "size": 27405
+    },
+    {
+      "file": "ncxs.js",
+      "size": 38656
+    },
+    {
+      "file": "pdddk.js",
+      "size": 38076
+    },
+    {
+      "file": "pingme.js",
+      "size": 22781
+    },
+    {
+      "file": "qqmusic.js",
+      "size": 39265
+    },
+    {
+      "file": "t3.js",
+      "size": 40429
+    },
+    {
+      "file": "teld.js",
+      "size": 35121
+    },
+    {
+      "file": "txsports-ad-clean.js",
+      "size": 19786
+    },
+    {
+      "file": "wetalk.js",
+      "size": 22781
+    },
+    {
+      "file": "wxnwhchd.js",
+      "size": 35710
+    },
+    {
+      "file": "wytc.js",
+      "size": 21555
+    },
+    {
+      "file": "xhey-ad-clean.js",
+      "size": 11048
+    },
+    {
+      "file": "xzimu-unlock.js",
+      "size": 11742
+    },
+    {
+      "file": "ymxk.js",
+      "size": 22559
+    },
+    {
+      "file": "yt-auto-header.js",
+      "size": 8604
+    },
+    {
+      "file": "yt-auto-request.js",
+      "size": 18926
+    },
+    {
+      "file": "yt-auto-response.js",
+      "size": 133813
+    }
+  ],
+  "errors": [],
+  "skipped": []
+}

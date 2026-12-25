@@ -1,0 +1,13 @@
+#!name = 茉莉奶白
+#!desc = 茉莉奶白小程序每日签到，天数阶梯奖励自动发放并核对进度，活动 ID 按月自动更新，自动获取与刷新 CK（打开小程序一次即可获取）
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-25
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/mlnb.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-response ^https?:\/\/webapi\.qmai\.cn\/web\/account-center\/oauth\/(?:mini-app-login|bind-mobile) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/mlnb.js, requires-body=true, binary-body-mode=false, timeout=60, tag=茉莉奶白·响应, enable=true
+http-request ^https?:\/\/webapi\.qmai\.cn\/web\/.* script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/mlnb.js, requires-body=false, binary-body-mode=false, timeout=60, tag=茉莉奶白·请求, enable=true
+cron "25 8,12,20 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/mlnb.js, tag=茉莉奶白, timeout=600, enable=true
+
+[MITM]
+hostname = webapi.qmai.cn

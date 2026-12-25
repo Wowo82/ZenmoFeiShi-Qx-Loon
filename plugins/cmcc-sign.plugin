@@ -1,0 +1,17 @@
+#!name = 中国移动签到
+#!desc = 中国移动 App 签到有礼：每日先用已保存 CK 签到，CK 失效才刷新并重试，自动领取累计任务奖励
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-23
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/cmcc-sign.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=false, binary-body-mode=false, timeout=60, tag=中国移动签到·请求1, enable=true
+http-response ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=false, binary-body-mode=false, timeout=60, tag=中国移动签到·响应1, enable=true
+http-request ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=true, binary-body-mode=false, timeout=60, tag=中国移动签到·请求2, enable=true
+http-response ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=true, binary-body-mode=false, timeout=60, tag=中国移动签到·响应2, enable=true
+http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=true, binary-body-mode=false, timeout=60, tag=中国移动签到·请求3, enable=true
+http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, requires-body=true, binary-body-mode=false, timeout=60, tag=中国移动签到·响应3, enable=true
+cron "5 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/cmcc_sign.js, tag=中国移动签到, timeout=600, enable=true
+
+[MITM]
+hostname = wx.10086.cn, client.app.coc.10086.cn

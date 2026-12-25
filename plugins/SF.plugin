@@ -1,0 +1,14 @@
+#!name = 顺丰app净化
+#!desc = 视频标签、积分商城推荐、信息流广告与推荐净化
+#!author = 怎么肥事
+#!date = 2024-02-01
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：SF.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rewrite]
+^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-video\/video\/app\/video\/labelClusterList reject-dict
+^https:\/\/ucmp\.sf-express\.com\/proxy\/esgcempcore\/memberGoods\/pointMallService\/goodsList reject-dict
+^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/ad\/queryInfoFlow reject-dict
+^https:\/\/ccsp-egmas\.sf-express\.com\/cx-app-base\/base\/app\/bms\/queryRecommend reject-dict
+
+[MITM]
+hostname = ucmp.sf-express.com, ccsp-egmas.sf-express.com

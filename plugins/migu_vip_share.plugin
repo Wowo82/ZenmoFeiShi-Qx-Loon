@@ -1,0 +1,12 @@
+#!name = 咪咕视频解锁会员
+#!desc = 解锁会员
+#!author = 怎么肥事
+#!date = 2026-05-14
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：migu_vip_share.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https?:\/\/(play|play-pre|v|v[0-9]?-sc|vmesh|app-sc|vms-sc|display(-sc)?|common-sc|program-sc|d[0-9]-sc|fs-sc|fsdv-sc|mp-user|recommend-dy|chat|chat-wx|public-deliver[0-9]?|public-operbiz[0-9]?|public-img)\.miguvideo\.com\/.+ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/migu_vip.js, requires-body=false, binary-body-mode=false, timeout=60, tag=咪咕视频解锁会员·请求1, enable=true
+http-request ^https?:\/\/(passport|uem|push|jadeite|jadeiteapp|hound|feedback|rcsdk)\.migu\.cn\/.+ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/migu_vip.js, requires-body=false, binary-body-mode=false, timeout=60, tag=咪咕视频解锁会员·请求2, enable=true
+
+[MITM]
+hostname = *.miguvideo.com, *.migu.cn

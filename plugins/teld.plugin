@@ -1,0 +1,12 @@
+#!name = 特来电签到
+#!desc = 特来电小程序每日签到，自动获取与刷新 CK（20 分钟访问令牌自动续期）；只签已在小程序开始打卡的奖品，未开始时通知可选奖品
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-24
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/teld.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/sgi\.teld\.(?:cn|cc)\/api\/[Ii]nvoke script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/teld.js, requires-body=false, binary-body-mode=false, timeout=60, tag=特来电签到·请求, enable=true
+cron "25 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/teld.js, tag=特来电签到与CK刷新, timeout=600, enable=true
+
+[MITM]
+hostname = sgi.teld.cn, sgi.teld.cc

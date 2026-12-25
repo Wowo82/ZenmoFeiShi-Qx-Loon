@@ -1,0 +1,25 @@
+#!name = YouTube 自动增强
+#!desc = 去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-16
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：Youtube.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rewrite]
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+) 302 https://$1$2$3
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?|initplayback(?:\?|$))).+[?&]oad(?:=|&|$) reject-200
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads reject-200
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) reject-200
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext reject-200
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player\/ad_break(?:\?.*)?$ reject-200
+
+[Script]
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-header.js, requires-body=false, binary-body-mode=false, timeout=60, tag=YouTube 自动增强·请求1, enable=true
+http-request ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-request.js, requires-body=true, binary-body-mode=true, timeout=60, tag=YouTube 自动增强·请求2, enable=true
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-request.js, requires-body=true, binary-body-mode=true, timeout=60, tag=YouTube 自动增强·请求3, enable=true
+http-request ^https?:\/\/[\w-]+\.googlevideo\.com\/videoplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-request.js, requires-body=true, binary-body-mode=true, timeout=60, tag=YouTube 自动增强·请求4, enable=true
+http-response ^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(navigation\/resolve_url|browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|offline\/get_download_action|get_watch|config|log_event)(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-response.js, requires-body=true, binary-body-mode=true, timeout=120, tag=YouTube 自动增强·响应1, enable=true
+http-response ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-response.js, requires-body=true, binary-body-mode=true, timeout=120, tag=YouTube 自动增强·响应2, enable=true
+http-response ^https?:\/\/(?:(?:www|m)\.)?youtube\.com\/api\/timedtext\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/yt-auto-response.js, requires-body=true, binary-body-mode=true, timeout=120, tag=YouTube 自动增强·响应3, enable=true
+
+[MITM]
+hostname = *.googlevideo.com, www.youtube.com, m.youtube.com, s.youtube.com, youtubei.googleapis.com

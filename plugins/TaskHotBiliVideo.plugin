@@ -1,0 +1,8 @@
+#!name = bilibili星榜
+#!desc = 定时获取 B 站星榜全网热播
+#!author = ZenmoFeiShi
+#!date = 2026-12-25
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：TaskHotBiliVideo.js（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+cron "0 18 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/TaskHotBiliVideo.js, tag=bilibili星榜, timeout=600, enable=true

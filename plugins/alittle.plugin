@@ -1,0 +1,12 @@
+#!name = 一点点奶茶签到
+#!desc = 小程序每日签到与连签天数奖励核对、自动补签（默认开启）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并刷新 CK
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-24
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/alittle.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/crmapi\.alittle-group\.cn\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/alittle_sign.js, requires-body=false, binary-body-mode=false, timeout=60, tag=一点点奶茶签到·请求, enable=true
+cron "38 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/alittle_sign.js, tag=一点点奶茶签到, timeout=600, enable=true
+
+[MITM]
+hostname = crmapi.alittle-group.cn

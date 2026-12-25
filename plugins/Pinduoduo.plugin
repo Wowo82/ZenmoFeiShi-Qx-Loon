@@ -1,0 +1,33 @@
+#!name = 拼多多净化底栏与弹窗
+#!desc = 底栏精简为首页 / 聊天 / 我的，净化弹窗与推荐
+#!author = 怎么肥事
+#!date = 2026-11-04
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：Pinduoduo.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rule]
+HOST, titan.pinduoduo.com, REJECT
+HOST, titan-mt.pinduoduo.com, REJECT
+IP-CIDR, 81.69.105.47/32, REJECT, no-resolve
+IP-CIDR, 81.69.104.17/32, REJECT, no-resolve
+IP-CIDR, 81.69.104.33/32, REJECT, no-resolve
+IP-CIDR, 81.69.204.21/32, REJECT, no-resolve
+IP-CIDR, 81.69.105.56/32, REJECT, no-resolve
+IP-CIDR, 81.69.116.33/32, REJECT, no-resolve
+IP-CIDR, 49.235.102.145/32, REJECT, no-resolve
+IP-CIDR, 49.235.102.190/32, REJECT, no-resolve
+IP-CIDR, 49.235.102.235/32, REJECT, no-resolve
+IP-CIDR, 111.231.130.223/32, REJECT, no-resolve
+IP-CIDR, 212.129.232.162/32, REJECT, no-resolve
+IP-CIDR, 111.231.95.17/32, REJECT, no-resolve
+IP-CIDR, 183.194.214.14/32, REJECT, no-resolve
+IP-CIDR, 183.194.214.20/32, REJECT, no-resolve
+IP-CIDR, 183.194.214.21/32, REJECT, no-resolve
+IP-CIDR, 117.185.244.145/32, REJECT, no-resolve
+
+[Script]
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/alexa\/homepage\/hub(\/refresh)?\? script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Pinduoduo.js, requires-body=true, binary-body-mode=false, timeout=60, tag=拼多多净化底栏与弹窗·响应1, enable=true
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/(aquarius|flow)\/hungary\/(window\/)?global\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Pinduoduo.js, requires-body=true, binary-body-mode=false, timeout=60, tag=拼多多净化底栏与弹窗·响应2, enable=true
+http-response ^https:\/\/api\.pinduoduo\.com\/api\/growth\/nagato\/app\/index\/gather script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Pinduoduo.js, requires-body=true, binary-body-mode=false, timeout=60, tag=拼多多净化底栏与弹窗·响应3, enable=true
+
+[MITM]
+hostname = api.pinduoduo.com

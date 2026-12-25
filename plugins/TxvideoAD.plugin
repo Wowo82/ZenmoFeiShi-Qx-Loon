@@ -1,0 +1,19 @@
+#!name = 腾讯视频净化
+#!desc = 去除开屏广告、视频播放前广告、底部的多余 tap 栏、我的页面美化、我的界面顶部广告
+#!author = TG@ZenMoFiShi
+#!date = 2026-11-03
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：TxvideoAD.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rule]
+HOST, iacc.stgw.qq.com, REJECT
+HOST, tacc.video.qq.com, REJECT
+
+[Script]
+http-request ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=腾讯视频净化·请求, enable=true
+http-response ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=腾讯视频净化·响应1, enable=true
+http-response ^https?:\/\/iacc\.qq\.com\/(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=腾讯视频净化·响应2, enable=true
+http-response ^https?:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=腾讯视频净化·响应3, enable=true
+http-response ^https:\/\/rdelivery\.qq\.com\/v1\/sdkconfig\/get(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=false, timeout=60, tag=腾讯视频净化·响应4, enable=true
+
+[MITM]
+hostname = i.video.qq.com, iacc.qq.com, config.ab.qq.com, rdelivery.qq.com

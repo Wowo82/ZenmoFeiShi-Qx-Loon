@@ -1,0 +1,11 @@
+#!name = xTerm256
+#!desc = 调试解锁会员，打开重写后恢复购买
+#!author = ZenmoFeiShi
+#!date = 2026-12-25
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：xTerm256.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rewrite]
+^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt response-body-json-jq '.receipt.in_app[].expires_date_ms = "4092599349000" | .latest_receipt_info[].expires_date_ms = "4092599349000" | .pending_renewal_info[].auto_renew_status = "1"'
+
+[MITM]
+hostname = buy.itunes.apple.com

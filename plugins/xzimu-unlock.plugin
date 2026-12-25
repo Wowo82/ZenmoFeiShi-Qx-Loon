@@ -1,0 +1,14 @@
+#!name = X字幕 (xzimu) 无限翻译次数
+#!desc = 无限翻译次数
+#!author = 怎么肥事
+#!date = 2026-04-20
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：xzimu-unlock.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-response ^http:\/\/apps\.tltgame\.com\/api\/user\/updateStatus script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/xzimu-unlock.js, requires-body=true, binary-body-mode=false, timeout=60, tag=X字幕 (xzimu) 无限翻译次数·响应1, enable=true
+http-request ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/xzimu-unlock.js, requires-body=true, binary-body-mode=false, timeout=60, tag=X字幕 (xzimu) 无限翻译次数·请求1, enable=true
+http-response ^http:\/\/apps\.tltgame\.com\/api\/task\/offline\/post script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/xzimu-unlock.js, requires-body=true, binary-body-mode=false, timeout=60, tag=X字幕 (xzimu) 无限翻译次数·响应2, enable=true
+http-request ^http:\/\/47\.251\.39\.178:18080\/task\/runSegment script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/xzimu-unlock.js, requires-body=true, binary-body-mode=false, timeout=60, tag=X字幕 (xzimu) 无限翻译次数·请求2, enable=true
+
+[MITM]
+hostname = apps.tltgame.com, 47.251.39.178

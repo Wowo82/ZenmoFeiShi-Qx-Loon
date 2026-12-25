@@ -1,0 +1,11 @@
+#!name = 磨题帮 解锁会员
+#!desc = 解锁会员，退出登录后重新登录生效
+#!author = 怎么肥事
+#!date = 2026-12-25
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/mtb.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-response ^https:\/\/motibang\.com:8001\/api\/1\/user\/info script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/MTB.js, requires-body=true, binary-body-mode=false, timeout=60, tag=磨题帮 解锁会员·响应, enable=true
+
+[MITM]
+hostname = motibang.com

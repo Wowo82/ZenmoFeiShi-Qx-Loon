@@ -1,0 +1,12 @@
+#!name = 老百姓大药房 签到
+#!desc = 小程序每日签到
+#!author = 怎么肥事
+#!date = 2025-07-26
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/lbx.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/mall\.lbxcn\.com\/mall\/scc-point-member\/crm-api\/bonus\/sign-in script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/LKXDYF.js, requires-body=true, binary-body-mode=false, timeout=60, tag=老百姓大药房 签到·请求, enable=true
+cron "1 0 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/LKXDYF.js, tag=老百姓大药房签到, timeout=600, enable=true
+
+[MITM]
+hostname = mall.lbxcn.com

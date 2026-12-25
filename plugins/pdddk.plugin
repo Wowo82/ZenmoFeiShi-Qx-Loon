@@ -1,0 +1,14 @@
+#!name = 拼多多打卡（自动获取 CK）
+#!desc = 每日打卡与消费券自动点亮，自动获取与刷新 CK
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-21
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/pdddk.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/m\.pinduoduo\.net\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/pdddk.js, requires-body=false, binary-body-mode=false, timeout=60, tag=拼多多打卡（自动获取 CK）·请求1, enable=true
+http-request ^https:\/\/api\.pinduoduo\.com\/api\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/pdddk.js, requires-body=false, binary-body-mode=false, timeout=60, tag=拼多多打卡（自动获取 CK）·请求2, enable=true
+http-request ^https:\/\/mobile\.yangkeduo\.com\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/pdddk.js, requires-body=false, binary-body-mode=false, timeout=60, tag=拼多多打卡（自动获取 CK）·请求3, enable=true
+cron "18 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/pdddk.js, tag=拼多多打卡, timeout=600, enable=true
+
+[MITM]
+hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com

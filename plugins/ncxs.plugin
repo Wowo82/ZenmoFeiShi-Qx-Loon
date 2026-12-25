@@ -1,0 +1,13 @@
+#!name = 奶茶先生
+#!desc = 奶茶先生小程序每日签到，累计天数奖励自动发放并核对下一档进度，通过 x-user 自动换取新 token 刷新短效 CK，自动获取与更新登录态（打开小程序一次即可获取）
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-25
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/ncxs.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https?:\/\/(?:pos|rms)\.meituan\.com\/(?:api\/v1\/crm\/|api\/v1\/rmsmina\/|diancan\/api\/) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ncxs.js, requires-body=false, binary-body-mode=false, timeout=60, tag=奶茶先生·请求, enable=true
+http-response ^https?:\/\/pos\.meituan\.com\/api\/v1\/adapters\/crm\/member\/(?:login|register) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ncxs.js, requires-body=true, binary-body-mode=false, timeout=60, tag=奶茶先生·响应, enable=true
+cron "35 7 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ncxs.js, tag=奶茶先生, timeout=600, enable=true
+
+[MITM]
+hostname = pos.meituan.com, rms.meituan.com

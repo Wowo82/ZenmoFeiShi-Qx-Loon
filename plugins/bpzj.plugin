@@ -1,0 +1,11 @@
+#!name = 表盘专辑 解锁会员
+#!desc = iTunes 收据解锁会员，打开重写后进软件恢复购买
+#!author = 怎么肥事
+#!date = 2025-05-13
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/bpzj.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-response ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/BPZJ.js, requires-body=true, binary-body-mode=false, timeout=60, tag=表盘专辑 解锁会员·响应, enable=true
+
+[MITM]
+hostname = buy.itunes.apple.com

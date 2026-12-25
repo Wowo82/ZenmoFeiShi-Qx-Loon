@@ -1,0 +1,22 @@
+#!name = B站gRPC数据包净化
+#!desc = gRPC 数据包净化：推荐、搜索、热门、关注页广告与会员推广
+#!author = 怎么肥事
+#!date = 2026-05-14
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：bili_view_ad_rewrite.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Rewrite]
+^https:\/\/cm\.bilibili\.com\/cm\/api\/(conversion|fees)\/ reject-dict
+^https:\/\/dataflow\.biliapi\.com\/log\/pbmobile\/ reject-200
+^https:\/\/api-pt\.chuangyuejoy\.com\/ad\/ reject-dict
+^https?:\/\/api\.bilibili\.com\/x\/vip\/window\/list\? response-body-json-jq '.data.list = []'
+^https?:\/\/api\.bilibili\.com\/x\/vip\/web\/vip_center\/(v2|modules) response-body-json-jq '.data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null'
+
+[Script]
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.viewunite\.v1\.View\/View$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/bili_view_ad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=B站gRPC数据包净化·响应1, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.playerunite\.v1\.Player\/PlayViewUnite$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/bili_view_ad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=B站gRPC数据包净化·响应2, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/bili_view_ad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=B站gRPC数据包净化·响应3, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.show\.v1\.Popular\/Index$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/bili_view_ad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=B站gRPC数据包净化·响应4, enable=true
+http-response ^https:\/\/app\.bilibili\.com\/bilibili\.app\.dynamic\.v2\.Dynamic\/DynAll$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/bili_view_ad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=B站gRPC数据包净化·响应5, enable=true
+
+[MITM]
+hostname = *bili*, api-pt.chuangyuejoy.com

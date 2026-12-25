@@ -1,0 +1,12 @@
+#!name = 莱充 签到与视频任务
+#!desc = 小程序签到 + 视频任务 + 分享任务，自动获取与刷新登录态
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-15
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/laichong.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/saas\.laichon\.com\/api\/app\/.* script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/LaiChong.js, requires-body=false, binary-body-mode=false, timeout=60, tag=莱充 签到与视频任务·请求, enable=true
+cron "45 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/LaiChong.js, tag=莱充签到视频与分享, timeout=600, enable=true
+
+[MITM]
+hostname = saas.laichon.com

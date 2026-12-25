@@ -1,0 +1,13 @@
+#!name = 皖小能/芜湖充换电 签到
+#!desc = 双小程序自动签到，自动获取与刷新 CK
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-18
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/wxnwhchd.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-response ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/auth\/(appletLogin|token|appAuth) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wxnwhchd.js, requires-body=true, binary-body-mode=false, timeout=60, tag=皖小能/芜湖充换电 签到·响应, enable=true
+http-request ^https:\/\/(?:ahzhyy|ahzhyy-xcx)\.ahcce\.com\/(?:api\/+)?recharge-(mini-program\/mt|mobile\/app)\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wxnwhchd.js, requires-body=false, binary-body-mode=false, timeout=60, tag=皖小能/芜湖充换电 签到·请求, enable=true
+cron "35 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wxnwhchd.js, tag=皖小能与芜湖充换电每日签到, timeout=600, enable=true
+
+[MITM]
+hostname = ahzhyy-xcx.ahcce.com, ahzhyy.ahcce.com

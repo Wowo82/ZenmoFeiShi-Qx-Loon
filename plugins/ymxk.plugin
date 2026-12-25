@@ -1,0 +1,15 @@
+#!name = 悦马星空 签到
+#!desc = 悦马星空（长安马自达）小程序签到，自动获取与刷新 CK
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-21
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/ymxk.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/appapi\.changan-mazda\.com\.cn\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ymxk.js, requires-body=false, binary-body-mode=false, timeout=60, tag=悦马星空 签到·请求, enable=true
+http-response ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/mobile\/mobileLogin(?:V2)? script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ymxk.js, requires-body=true, binary-body-mode=false, timeout=60, tag=悦马星空 签到·响应1, enable=true
+http-response ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-auth\/oauth\/current\/user script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ymxk.js, requires-body=true, binary-body-mode=false, timeout=60, tag=悦马星空 签到·响应2, enable=true
+http-response ^https:\/\/appapi\.changan-mazda\.com\.cn\/api-user\/user\/usernameForWxV2 script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ymxk.js, requires-body=true, binary-body-mode=false, timeout=60, tag=悦马星空 签到·响应3, enable=true
+cron "30 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/ymxk.js, tag=悦马星空签到, timeout=600, enable=true
+
+[MITM]
+hostname = appapi.changan-mazda.com.cn
