@@ -1,7 +1,7 @@
 # ZenmoFeiShi/Qx → Loon 转换版（非官方）
 
 > **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx)（作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)）
-> **基准版本**：上游 `main` 分支 commit [`a2fee4a`](https://github.com/ZenmoFeiShi/Qx/commit/a2fee4aeee0fc94f4023d7b230474334911cc8d5)（2026-12-25 拉取）
+> **基准版本**：上游 `main` 分支 commit [`a2fee4a`](https://github.com/ZenmoFeiShi/Qx/commit/a2fee4aeee0fc94f4023d7b230474334911cc8d5)（2026-12-25 同步）
 > **性质**：本仓库是上游仓库的**第三方 Quantumult X → Loon 转换版，非上游作者官方发布**，与上游作者无隶属关系。
 > **版权**：规则与脚本的原始版权归上游作者及原脚本作者（怎么肥事、app2smile、可莉、TG@ZenmoFiShi 等，详见上游 README）所有；上游仓库未附带 LICENSE 文件，本仓库仅做格式转换，仅供学习与个人使用，请勿用于商业用途。
 
@@ -16,7 +16,7 @@
 - 其中 26 个插件带定时任务；`TaskHotBiliVideo.js` 上游没有 `.snippet`，已单独补成 `TaskHotBiliVideo.plugin`
 - `plugins/` 中的 `script-path` 指向本仓库 `scripts/` 的 raw 地址，**可直接在线导入**；`ZenmoFeiShi-Qx-Loon.zip` 为离线包（本地脚本引用）
 
-> 上游同步：转换基准为 commit `a2fee4a`。上游后续更新后，可用 `tools/` 重新转换（见文末）。
+> **自动同步**：仓库内置 GitHub Actions 定时任务（每天北京时间 09:00 左右），会检查上游 `https://github.com/ZenmoFeiShi/Qx` 的最新 commit 并自动重新转换、更新 `plugins/`、`scripts/`、README 与离线 zip，同时创建新的 Release。也可在 Actions 页手动触发 `Sync upstream`。
 
 ---
 
@@ -156,8 +156,8 @@
 
 ## 上游与致谢
 
-- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（commit `a2fee4a`）。
-- 上游仓库内引用的原脚本/规则作者：TG@ZenMoFiShi、怎么肥事、app2smile、可莉 等。
+- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `a2fee4a`，2026-12-25）。
+- 上游仓库内引用的原脚本/规则作者：TG@ZenmoFiShi、怎么肥事、app2smile、可莉 等。
 - 本仓库仅做 Quantumult X → Loon 的格式转换与 API 兼容层适配；如上游更新，欢迎以上游为准。
 
 ## 目录结构
@@ -167,17 +167,20 @@ ZenmoFeiShi-Qx-Loon/
 ├── README.md                 # 本文件（含上游仓库说明与插件导入地址）
 ├── plugins/                  # 58 个 .plugin，脚本走本仓库 scripts/ 的 raw 地址（在线导入用）
 ├── scripts/                  # 47 个已注入 QX→Loon 兼容层的 JS
-├── tools/                    # 转换器与验证脚本
+├── tools/                    # 转换器、同步脚本与验证工具
+├── .github/workflows/        # 定时同步上游（GitHub Actions）
+├── .upstream_commit          # 当前同步的上游 commit
 ├── conversion-report.json    # 机器可读的转换清单
 └── ZenmoFeiShi-Qx-Loon.zip   # 离线包（插件内为本地脚本引用）
 ```
 
-## 重新生成
+## 重新生成 / 自动同步
 
 ```bash
-git clone --depth 1 https://github.com/ZenmoFeiShi/Qx Qx
-python3 tools/convert_qx_to_loon.py Qx ./out
-python3 tools/make_readme.py ./out
+git clone --depth 1 https://github.com/ZenmoFeiShi/Qx /tmp/upstream
+python3 tools/sync_package.py --upstream /tmp/upstream --out . \
+  --repo Wowo82/ZenmoFeiShi-Qx-Loon --branch main \
+  --commit "$(git -C /tmp/upstream rev-parse HEAD)" --commit-date "$(date +%F)"
 node tools/loon_smoke_test.js ./out
 node tools/shim_unit_test.js ./out
 ```

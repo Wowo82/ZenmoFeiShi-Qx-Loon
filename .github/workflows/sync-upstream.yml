@@ -1,0 +1,115 @@
+name: Sync upstream ZenmoFeiShi/Qx
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # UTC 01:00 = 北京时间 09:00
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "强制重新转换（即使上游 commit 未变化）"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check upstream commit
+        id: check
+        run: |
+          SHA=$(git ls-remote https://github.com/ZenmoFeiShi/Qx.git HEAD | awk '{print $1}')
+          OLD=$(cat .upstream_commit 2>/dev/null | tr -d '\n' || true)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          if [ -z "$SHA" ]; then echo "::error::无法获取上游 commit"; exit 1; fi
+          if [ "$SHA" = "$OLD" ] && [ "${{ github.event.inputs.force }}" != "true" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "上游无变化（$SHA），跳过。"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "上游有变化：$OLD → $SHA"
+          fi
+
+      - name: Convert & sync
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          git clone --depth 1 https://github.com/ZenmoFeiShi/Qx.git /tmp/upstream
+          ACTUAL_SHA=$(git -C /tmp/upstream rev-parse HEAD)
+          python3 tools/sync_package.py \
+            --upstream /tmp/upstream \
+            --out . \
+            --repo "${{ github.repository }}" \
+            --branch "${{ github.ref_name }}" \
+            --commit "$ACTUAL_SHA" \
+            --commit-date "$(date -u +%F)" \
+            --verify
+
+      - name: Commit & push
+        id: push
+        if: steps.check.outputs.changed == 'true'
+        env:
+          NEW_SHA: ${{ steps.check.outputs.sha }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "内容无变化，不提交"
+            echo "committed=false" >> "$GITHUB_OUTPUT"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "自动同步上游 ZenmoFeiShi/Qx @ ${NEW_SHA:0:7}"
+            git push
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create release (offline zip)
+        if: steps.check.outputs.changed == 'true' && steps.push.outputs.committed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_SHA: ${{ steps.check.outputs.sha }}
+          OLD_SHA: ${{ steps.check.outputs.old }}
+        run: |
+          TAG="sync-${NEW_SHA:0:7}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG 已存在，跳过"
+            exit 0
+          fi
+          if [ -n "$OLD_SHA" ]; then
+            COMPARE="https://github.com/ZenmoFeiShi/Qx/compare/${OLD_SHA}...${NEW_SHA}"
+          else
+            COMPARE="https://github.com/ZenmoFeiShi/Qx/commit/${NEW_SHA}"
+          fi
+          NOTES=$(cat <<NOTES
+          上游仓库：https://github.com/ZenmoFeiShi/Qx
+          上游 commit：${NEW_SHA}
+          上游变更对比：${COMPARE}
+
+          本 Release 为 GitHub Actions 自动转换产物（非上游官方发布），包含离线包 ZenmoFeiShi-Qx-Loon.zip；在线导入请使用仓库 plugins/ 下的 raw 链接（见 README）。
+          NOTES
+          )
+          gh release create "$TAG" ZenmoFeiShi-Qx-Loon.zip \
+            --title "上游更新 ${NEW_SHA:0:7}（$(date -u +%F)）" \
+            --notes "$NOTES" \
+            --latest

@@ -5,9 +5,16 @@ import os
 import re
 import sys
 import json
+import argparse
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "build", "ZenmoFeiShi-Qx-Loon")
-ROOT = os.path.abspath(ROOT)
+_ap = argparse.ArgumentParser()
+_ap.add_argument("root", nargs="?", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+_ap.add_argument("--commit", default="a2fee4aeee0fc94f4023d7b230474334911cc8d5")
+_ap.add_argument("--date", default="2026-12-25")
+_args = _ap.parse_args()
+ROOT = os.path.abspath(_args.root)
+COMMIT_SHORT = _args.commit[:7]
+COMMIT_DATE = _args.date
 rep = json.load(open(os.path.join(ROOT, "conversion-report.json"), encoding="utf-8"))
 P = os.path.join(ROOT, "Loon插件")
 
@@ -39,8 +46,8 @@ n_cron = sum(1 for p in rep["plugins"] if p["has_cron"])
 
 doc = f'''# ZenmoFeiShi/Qx → Loon 转换包
 
-- 来源仓库：<https://github.com/ZenmoFeiShi/Qx>（commit `a2fee4a`，2026-12-25 拉取）
-- 转换日期：2026-12-25
+- 来源仓库：<https://github.com/ZenmoFeiShi/Qx>（commit `{COMMIT_SHORT}`，{COMMIT_DATE} 拉取）
+- 转换日期：{COMMIT_DATE}
 - 规模：**{n_plugins} 个 Loon 插件**（`.plugin`）+ **{n_scripts} 个已转 Loon 兼容的 JS 脚本**（其中 {n_cron} 个插件带定时任务）
 - 内容：57 个 `.snippet`（29 个顶层 + 28 个 `docs/qx/`）的规则 + 46 个被引用脚本 + 1 个没有 snippet 的独立定时脚本（`TaskHotBiliVideo.js`，已补成插件）
 
