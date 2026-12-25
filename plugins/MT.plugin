@@ -5,19 +5,19 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：MT.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, shark-mt.meituan.com, REJECT
-HOST, shark-default.meituan.com, REJECT
-HOST, shark-dp.meituan.com, REJECT
-HOST, shark-ps.meituan.com, REJECT
-HOST, shark-wm.sankuai.com, REJECT
-HOST, shark.dianping.com, REJECT
-HOST-WILDCARD, mquic-*.meituan.com, REJECT
-HOST, httpdnsmultiapi.meituan.com, REJECT
-HOST, httpdnsmultiapivip.meituan.com, REJECT
-HOST, httpdns.meituan.com, REJECT
-HOST, httpdnsvip.meituan.com, REJECT
-HOST, dnspod.meituan.httpdns.qcloud.com, REJECT
-HOST, dnspod.meituan.httpdns.start.qcloud.com, REJECT
+DOMAIN, shark-mt.meituan.com, REJECT
+DOMAIN, shark-default.meituan.com, REJECT
+DOMAIN, shark-dp.meituan.com, REJECT
+DOMAIN, shark-ps.meituan.com, REJECT
+DOMAIN, shark-wm.sankuai.com, REJECT
+DOMAIN, shark.dianping.com, REJECT
+DOMAIN-WILDCARD, mquic-*.meituan.com, REJECT
+DOMAIN, httpdnsmultiapi.meituan.com, REJECT
+DOMAIN, httpdnsmultiapivip.meituan.com, REJECT
+DOMAIN, httpdns.meituan.com, REJECT
+DOMAIN, httpdnsvip.meituan.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.qcloud.com, REJECT
+DOMAIN, dnspod.meituan.httpdns.start.qcloud.com, REJECT
 IP-CIDR, 202.90.108.13/32, REJECT, no-resolve
 IP-CIDR, 202.90.110.46/32, REJECT, no-resolve
 IP-CIDR, 202.90.108.69/32, REJECT, no-resolve

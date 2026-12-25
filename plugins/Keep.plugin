@@ -5,8 +5,8 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：Keep.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, hc-ssp.sm.cn, REJECT
-HOST, httpdns.calorietech.com, REJECT
+DOMAIN, hc-ssp.sm.cn, REJECT
+DOMAIN, httpdns.calorietech.com, REJECT
 
 [Rewrite]
 ^https:\/\/api\.gotokeep\.com\/messenger\/v\d\/conversations\/unread reject-dict

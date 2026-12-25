@@ -120,7 +120,7 @@ docs = f'''# ZenmoFeiShi/Qx → Loon 转换版（非官方）
 | `script-request-header` / `script-request-body` | `[Script]` `http-request`，`requires-body=false/true`（二进制请求加 `binary-body-mode=true`） |
 | `script-response-header` / `script-response-body` | `http-response`，`requires-body=false/true`（二进制响应加 `binary-body-mode=true`） |
 | `script-echo-response` | `http-request`，兼容层把返回的 `{{status,headers,body}}` 包成 `{{response:{{...}}}}` |
-| `host` / `host-suffix` / `host-wildcard` / `ip-cidr` / `ip6-cidr` | `[Rule]` `HOST` / `HOST-SUFFIX` / `HOST-WILDCARD` / `IP-CIDR`（+`no-resolve`）/ `IP-CIDR6` |
+| `host` / `host-suffix` / `host-wildcard` / `host-keyword` / `ip-cidr` / `ip6-cidr` | `[Rule]` `DOMAIN` / `DOMAIN-SUFFIX` / `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD` / `IP-CIDR`（+`no-resolve`）/ `IP-CIDR6` |
 | `[mitm] hostname = ...` | `[MITM] hostname = ...` |
 | `[task_local]` 定时 | `[Script]` `cron "分 时 日 月 周" script-path=..., tag=...` |
 | `require-devices=...` | Loon 无此能力，已忽略 |

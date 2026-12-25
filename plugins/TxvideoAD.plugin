@@ -5,8 +5,8 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：TxvideoAD.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, iacc.stgw.qq.com, REJECT
-HOST, tacc.video.qq.com, REJECT
+DOMAIN, iacc.stgw.qq.com, REJECT
+DOMAIN, tacc.video.qq.com, REJECT
 
 [Script]
 http-request ^https?:\/\/i\.video\.qq\.com\/(?:\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/Txvideoad.js, requires-body=true, binary-body-mode=true, timeout=60, tag=腾讯视频净化·请求, enable=true

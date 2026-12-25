@@ -5,8 +5,8 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：TB.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, afd.baidu.com, REJECT
-HOST, mobads.baidu.com, REJECT
+DOMAIN, afd.baidu.com, REJECT
+DOMAIN, mobads.baidu.com, REJECT
 
 [Rewrite]
 ^https:\/\/tiebac\.baidu\.com\/c\/u\/chat\/getChatSubscriptionList reject-dict

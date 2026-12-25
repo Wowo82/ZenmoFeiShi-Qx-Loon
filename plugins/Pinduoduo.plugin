@@ -5,8 +5,8 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：Pinduoduo.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, titan.pinduoduo.com, REJECT
-HOST, titan-mt.pinduoduo.com, REJECT
+DOMAIN, titan.pinduoduo.com, REJECT
+DOMAIN, titan-mt.pinduoduo.com, REJECT
 IP-CIDR, 81.69.105.47/32, REJECT, no-resolve
 IP-CIDR, 81.69.104.17/32, REJECT, no-resolve
 IP-CIDR, 81.69.104.33/32, REJECT, no-resolve

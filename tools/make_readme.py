@@ -99,7 +99,7 @@ doc = f'''# ZenmoFeiShi/Qx → Loon 转换包
 | `pattern url script-response-header 脚本` | `http-response ... requires-body=false` |
 | `pattern url script-response-body 脚本` | `http-response ... requires-body=true`（二进制响应 `binary-body-mode=true`） |
 | `pattern url script-echo-response 脚本` | `http-request`，由兼容层把脚本返回的 `{{status,headers,body}}` 包成 Loon 的 `{{response:{{...}}}}` |
-| `host, x, reject` / `host-suffix` / `host-wildcard` / `ip-cidr` / `ip6-cidr` | `[Rule]` `HOST` / `HOST-SUFFIX` / `HOST-WILDCARD` / `IP-CIDR`（加 `no-resolve`）/ `IP-CIDR6` |
+| `host, x, reject` / `host-suffix` / `host-wildcard` / `host-keyword` / `ip-cidr` / `ip6-cidr` | `[Rule]` `DOMAIN` / `DOMAIN-SUFFIX` / `DOMAIN-WILDCARD` / `DOMAIN-KEYWORD` / `IP-CIDR`（加 `no-resolve`）/ `IP-CIDR6` |
 | `[mitm] hostname = ...` | `[MITM] hostname = ...` |
 | `[task_local]` 的 `分 时 日 月 周 URL, tag=..., enabled=true` | `[Script]` `cron "分 时 日 月 周" script-path=脚本, tag=...` |
 | `require-devices=...` | Loon 无此能力，已忽略 |

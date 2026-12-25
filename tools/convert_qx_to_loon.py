@@ -281,7 +281,7 @@ def convert_snippet(path, src, desc_map):
             val = s.split("=", 1)[1] if "=" in s else ""
             mitms = clean_host_list(val)
             continue
-        if re.match(r"^(host|host-suffix|host-wildcard|ip-cidr|ip6-cidr)\s*,", low):
+        if re.match(r"^(host|host-suffix|host-wildcard|host-keyword|ip-cidr|ip6-cidr)\s*,", low):
             parts = [x.strip() for x in s.split(",")]
             if len(parts) < 3:
                 errors.append("无法解析规则: " + s)
@@ -292,11 +292,13 @@ def convert_snippet(path, src, desc_map):
             if act in ("REJECT", "REJECT-DROP", "REJECT-TINYGIF"):
                 act = "REJECT"
             if kind == "host":
-                rules.append("HOST, %s, %s" % (val, act))
+                rules.append("DOMAIN, %s, %s" % (val, act))
             elif kind == "host-suffix":
-                rules.append("HOST-SUFFIX, %s, %s" % (val, act))
+                rules.append("DOMAIN-SUFFIX, %s, %s" % (val, act))
             elif kind == "host-wildcard":
-                rules.append("HOST-WILDCARD, %s, %s" % (val, act))
+                rules.append("DOMAIN-WILDCARD, %s, %s" % (val, act))
+            elif kind == "host-keyword":
+                rules.append("DOMAIN-KEYWORD, %s, %s" % (val, act))
             elif kind == "ip-cidr":
                 rules.append("IP-CIDR, %s, %s, no-resolve" % (val, act))
             elif kind == "ip6-cidr":

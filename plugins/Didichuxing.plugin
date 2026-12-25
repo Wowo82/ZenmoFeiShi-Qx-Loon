@@ -5,7 +5,7 @@
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：Didichuxing.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Rule]
-HOST, gwp.xiaojukeji.com, REJECT
+DOMAIN, gwp.xiaojukeji.com, REJECT
 IP-CIDR, 139.199.244.6/32, REJECT, no-resolve
 IP-CIDR, 113.46.225.9/32, REJECT, no-resolve
 IP-CIDR, 139.199.244.7/32, REJECT, no-resolve
