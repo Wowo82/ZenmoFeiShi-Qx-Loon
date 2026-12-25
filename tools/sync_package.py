@@ -27,6 +27,13 @@ import zipfile
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 
 
+def cp_file(src, dst):
+    """复制文件；源与目标为同一文件（在仓库目录内就地同步）时跳过。"""
+    if os.path.exists(dst) and os.path.samefile(src, dst):
+        return
+    shutil.copy(src, dst)
+
+
 def run(cmd, **kw):
     print("+", " ".join(cmd))
     r = subprocess.run(cmd, **kw)
@@ -62,7 +69,7 @@ def main():
         tools_out = os.path.join(build, "转换工具")
         os.makedirs(tools_out, exist_ok=True)
         for f in ["convert_qx_to_loon.py", "make_readme.py", "make_repo_readme.py", "loon_smoke_test.js", "shim_unit_test.js", "sync_package.py"]:
-            shutil.copy(os.path.join(TOOLS_DIR, f), os.path.join(tools_out, f))
+            cp_file(os.path.join(TOOLS_DIR, f), os.path.join(tools_out, f))
 
         # 3) 离线包说明文档（带 commit / 日期）
         run([sys.executable, os.path.join(TOOLS_DIR, "make_readme.py"), build,
@@ -127,7 +134,7 @@ def main():
         tools_repo = os.path.join(out, "tools")
         os.makedirs(tools_repo, exist_ok=True)
         for f in ["convert_qx_to_loon.py", "make_readme.py", "make_repo_readme.py", "loon_smoke_test.js", "shim_unit_test.js", "sync_package.py"]:
-            shutil.copy(os.path.join(TOOLS_DIR, f), os.path.join(tools_repo, f))
+            cp_file(os.path.join(TOOLS_DIR, f), os.path.join(tools_repo, f))
         shutil.copy(os.path.join(build, "conversion-report.json"), os.path.join(out, "conversion-report.json"))
         with open(os.path.join(out, ".upstream_commit"), "w", encoding="utf-8", newline="\n") as fp:
             fp.write(args.commit.strip() + "\n")
