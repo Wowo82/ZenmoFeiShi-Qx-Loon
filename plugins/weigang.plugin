@@ -1,0 +1,14 @@
+#!name = 卫岗牛奶签到
+#!desc = 卫岗牛奶小程序每日签到，核对连签天数与累计档位奖励发放，login_ticket 自动滚动续期，按店铺隔离凭证（打开小程序一次即可获取）
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-27
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/weigang.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/uic\.youzan\.com\/passport\/ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/weigang.js, requires-body=false, binary-body-mode=false, timeout=60, tag=卫岗牛奶签到·请求1, enable=true
+http-response ^https:\/\/uic\.youzan\.com\/passport\/general\/auth\.json script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/weigang.js, requires-body=true, binary-body-mode=false, timeout=60, tag=卫岗牛奶签到·响应, enable=true
+http-request ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=93047526|(?:app_id|appId)=wx4aecbcde2d174feb)(?:&|$) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/weigang.js, requires-body=false, binary-body-mode=false, timeout=60, tag=卫岗牛奶签到·请求2, enable=true
+cron "12 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/weigang.js, tag=卫岗牛奶, timeout=600, enable=true
+
+[MITM]
+hostname = uic.youzan.com, h5.youzan.com

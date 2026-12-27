@@ -1,0 +1,12 @@
+#!name = 白帝订奶签到
+#!desc = 白帝订奶官方商城（有赞）小程序每日签到，核对连签天数与 30 天档位奖励发放状态，KDTWEAPPSESSIONID 自动滚动续期，按店铺隔离凭证（打开小程序一次即可获取）
+#!author = TG@ZenMoFiShi
+#!date = 2026-12-27
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/baidi.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/h5\.youzan\.com\/.*[?&](?:(?:kdt_id|kdtId)=19208477|(?:app_id|appId)=wxa1dd37e8fb080d9a)(?:&|$) script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/baidi.js, requires-body=false, binary-body-mode=false, timeout=60, tag=白帝订奶签到·请求, enable=true
+cron "12 8 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/baidi.js, tag=白帝订奶签到, timeout=600, enable=true
+
+[MITM]
+hostname = h5.youzan.com

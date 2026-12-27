@@ -1,7 +1,7 @@
 # ZenmoFeiShi/Qx → Loon 转换版（非官方）
 
 > **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx)（作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)）
-> **基准版本**：上游 `main` 分支 commit [`a2fee4a`](https://github.com/ZenmoFeiShi/Qx/commit/a2fee4aeee0fc94f4023d7b230474334911cc8d5)（2026-12-25 同步）
+> **基准版本**：上游 `main` 分支 commit [`fa65c05`](https://github.com/ZenmoFeiShi/Qx/commit/fa65c05fdb6b7c7dc01642869adba0e15a9aa789)（2026-12-27 同步）
 > **性质**：本仓库是上游仓库的**第三方 Quantumult X → Loon 转换版，非上游作者官方发布**，与上游作者无隶属关系。
 > **版权**：规则与脚本的原始版权归上游作者及原脚本作者（怎么肥事、app2smile、可莉、TG@ZenmoFiShi 等，详见上游 README）所有；上游仓库未附带 LICENSE 文件，本仓库仅做格式转换，仅供学习与个人使用，请勿用于商业用途。
 
@@ -11,7 +11,7 @@
 
 把上游仓库 **全部** 内容转换为 Loon 可直接使用的格式：
 
-- 上游 **57 个 `.snippet`**（29 个顶层 + 28 个 `docs/qx/`）→ `plugins/` 下 `58 个 .plugin`
+- 上游 **57 个 `.snippet`**（29 个顶层 + 28 个 `docs/qx/`）→ `plugins/` 下 `61 个 .plugin`
 - 上游 **47 个 `.js`** → `scripts/` 下 47 个已注入 QX→Loon 兼容层的脚本
 - 其中 26 个插件带定时任务；`TaskHotBiliVideo.js` 上游没有 `.snippet`，已单独补成 `TaskHotBiliVideo.plugin`
 - `plugins/` 中的 `script-path` 指向本仓库 `scripts/` 的 raw 地址，**可直接在线导入**；`ZenmoFeiShi-Qx-Loon.zip` 为离线包（本地脚本引用）
@@ -29,9 +29,11 @@
 | 插件 | 说明 | 内容 | 导入地址（复制到 Loon） |
 |---|---|---|---|
 | [alittle.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/alittle.plugin) | 一点点奶茶签到 | 脚本1 / 定时 | [`alittle.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/alittle.plugin) |
+| [baidi.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/baidi.plugin) | 白帝订奶签到 | 脚本1 / 定时 | [`baidi.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/baidi.plugin) |
 | [bili_view_ad_rewrite.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/bili_view_ad_rewrite.plugin) | B站gRPC数据包净化 | 重写5 / 脚本5 | [`bili_view_ad_rewrite.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/bili_view_ad_rewrite.plugin) |
 | [bpzj.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/bpzj.plugin) | 表盘专辑 解锁会员 | 脚本1 | [`bpzj.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/bpzj.plugin) |
 | [calshot.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/calshot.plugin) | CalShot 每日打卡 | 脚本1 / 定时 | [`calshot.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/calshot.plugin) |
+| [chenguang.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/chenguang.plugin) | 晨光牛奶签到 | 脚本3 / 定时 | [`chenguang.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/chenguang.plugin) |
 | [cmcc-ad-clean.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/cmcc-ad-clean.plugin) | 中国移动 App 净化 | 重写3 / 脚本1 | [`cmcc-ad-clean.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/cmcc-ad-clean.plugin) |
 | [cmcc-sign.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/cmcc-sign.plugin) | 中国移动签到 | 脚本6 / 定时 | [`cmcc-sign.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/cmcc-sign.plugin) |
 | [Cwkj.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/Cwkj.plugin) | 畅玩空间 | 重写2 | [`Cwkj.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/Cwkj.plugin) |
@@ -75,6 +77,7 @@
 | [txsports-ad-clean.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/txsports-ad-clean.plugin) | 腾讯体育净化 | 脚本8 | [`txsports-ad-clean.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/txsports-ad-clean.plugin) |
 | [TxvideoAD.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/TxvideoAD.plugin) | 腾讯视频净化 | 规则2 / 脚本5 | [`TxvideoAD.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/TxvideoAD.plugin) |
 | [WB.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WB.plugin) | 微博净化Qx版 | 规则5 / 重写25 | [`WB.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WB.plugin) |
+| [weigang.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/weigang.plugin) | 卫岗牛奶签到 | 脚本3 / 定时 | [`weigang.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/weigang.plugin) |
 | [wetalk.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wetalk.plugin) | WeTalk 签到与视频奖励 | 脚本2 / 定时 | [`wetalk.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wetalk.plugin) |
 | [wxnwhchd.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wxnwhchd.plugin) | 皖小能/芜湖充换电 签到 | 脚本2 / 定时 | [`wxnwhchd.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wxnwhchd.plugin) |
 | [WxPureDominion.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WxPureDominion.plugin) | WxPureDominion | 重写32 / 脚本2 | [`WxPureDominion.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WxPureDominion.plugin) |
@@ -156,7 +159,7 @@
 
 ## 上游与致谢
 
-- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `a2fee4a`，2026-12-25）。
+- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `fa65c05`，2026-12-27）。
 - 上游仓库内引用的原脚本/规则作者：TG@ZenmoFiShi、怎么肥事、app2smile、可莉 等。
 - 本仓库仅做 Quantumult X → Loon 的格式转换与 API 兼容层适配；如上游更新，欢迎以上游为准。
 
@@ -165,8 +168,8 @@
 ```
 ZenmoFeiShi-Qx-Loon/
 ├── README.md                 # 本文件（含上游仓库说明与插件导入地址）
-├── plugins/                  # 58 个 .plugin，脚本走本仓库 scripts/ 的 raw 地址（在线导入用）
-├── scripts/                  # 47 个已注入 QX→Loon 兼容层的 JS
+├── plugins/                  # 61 个 .plugin，脚本走本仓库 scripts/ 的 raw 地址（在线导入用）
+├── scripts/                  # 50 个已注入 QX→Loon 兼容层的 JS
 ├── tools/                    # 转换器、同步脚本与验证工具
 ├── .github/workflows/        # 定时同步上游（GitHub Actions）
 ├── .upstream_commit          # 当前同步的上游 commit

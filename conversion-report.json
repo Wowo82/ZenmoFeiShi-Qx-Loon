@@ -367,6 +367,19 @@
       ]
     },
     {
+      "plugin": "baidi.plugin",
+      "name": "白帝订奶签到",
+      "source": "docs/qx/baidi.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 1,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "baidi.js"
+      ]
+    },
+    {
       "plugin": "bpzj.plugin",
       "name": "表盘专辑 解锁会员",
       "source": "docs/qx/bpzj.snippet",
@@ -390,6 +403,19 @@
       "mitm": 1,
       "files": [
         "CalShot.js"
+      ]
+    },
+    {
+      "plugin": "chenguang.plugin",
+      "name": "晨光牛奶签到",
+      "source": "docs/qx/chenguang.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "chenguang.js"
       ]
     },
     {
@@ -653,6 +679,19 @@
       ]
     },
     {
+      "plugin": "weigang.plugin",
+      "name": "卫岗牛奶签到",
+      "source": "docs/qx/weigang.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 3,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "weigang.js"
+      ]
+    },
+    {
       "plugin": "wetalk.plugin",
       "name": "WeTalk 签到与视频奖励",
       "source": "docs/qx/wetalk.snippet",
@@ -803,8 +842,16 @@
       "size": 34358
     },
     {
+      "file": "baidi.js",
+      "size": 24867
+    },
+    {
       "file": "bili_view_ad.js",
       "size": 65948
+    },
+    {
+      "file": "chenguang.js",
+      "size": 33490
     },
     {
       "file": "cmcc-ad-clean.js",
@@ -881,6 +928,10 @@
     {
       "file": "txsports-ad-clean.js",
       "size": 19786
+    },
+    {
+      "file": "weigang.js",
+      "size": 54814
     },
     {
       "file": "wetalk.js",
