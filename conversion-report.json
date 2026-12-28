@@ -374,7 +374,7 @@
       "rewrites": 0,
       "scripts": 1,
       "has_cron": true,
-      "mitm": 1,
+      "mitm": 4,
       "files": [
         "baidi.js"
       ]
@@ -843,7 +843,7 @@
     },
     {
       "file": "baidi.js",
-      "size": 24867
+      "size": 27257
     },
     {
       "file": "bili_view_ad.js",
@@ -851,7 +851,7 @@
     },
     {
       "file": "chenguang.js",
-      "size": 33490
+      "size": 35115
     },
     {
       "file": "cmcc-ad-clean.js",

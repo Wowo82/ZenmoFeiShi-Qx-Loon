@@ -1,7 +1,7 @@
 # ZenmoFeiShi/Qx → Loon 转换版（非官方）
 
 > **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx)（作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)）
-> **基准版本**：上游 `main` 分支 commit [`fa65c05`](https://github.com/ZenmoFeiShi/Qx/commit/fa65c05fdb6b7c7dc01642869adba0e15a9aa789)（2026-12-27 同步）
+> **基准版本**：上游 `main` 分支 commit [`a3caac4`](https://github.com/ZenmoFeiShi/Qx/commit/a3caac4523ef9afafb5c71205d79a23d73a75c4f)（2026-12-28 同步）
 > **性质**：本仓库是上游仓库的**第三方 Quantumult X → Loon 转换版，非上游作者官方发布**，与上游作者无隶属关系。
 > **版权**：规则与脚本的原始版权归上游作者及原脚本作者（怎么肥事、app2smile、可莉、TG@ZenmoFiShi 等，详见上游 README）所有；上游仓库未附带 LICENSE 文件，本仓库仅做格式转换，仅供学习与个人使用，请勿用于商业用途。
 
@@ -159,7 +159,7 @@
 
 ## 上游与致谢
 
-- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `fa65c05`，2026-12-27）。
+- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `a3caac4`，2026-12-28）。
 - 上游仓库内引用的原脚本/规则作者：TG@ZenmoFiShi、怎么肥事、app2smile、可莉 等。
 - 本仓库仅做 Quantumult X → Loon 的格式转换与 API 兼容层适配；如上游更新，欢迎以上游为准。
 
