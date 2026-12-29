@@ -1,7 +1,7 @@
 #!name = 奶茶先生
-#!desc = 奶茶先生小程序每日签到，累计天数奖励自动发放并核对下一档进度，通过 x-user 自动换取新 token 刷新短效 CK，自动获取与更新登录态（打开小程序一次即可获取）
+#!desc = 奶茶先生小程序每日签到，累计天数奖励自动发放并核对下一档进度，通过 x-user 自动换取新 token 刷新短效 CK，自动获取与更新登录态（打开小程序一次即可获取）；可用 policy 指定策略，force=1 强制刷新
 #!author = TG@ZenMoFiShi
-#!date = 2026-12-25
+#!date = 2026-12-29
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/ncxs.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Script]

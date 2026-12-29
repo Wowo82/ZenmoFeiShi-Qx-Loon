@@ -1,7 +1,7 @@
 #!name = 一点点奶茶签到
-#!desc = 小程序每日签到与连签天数奖励核对、自动补签（默认开启）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并刷新 CK
+#!desc = 小程序每日签到与连签天数奖励核对、自动补签（默认开启）、订阅保持50积分领取与分享积分任务（周上限100积分），自动获取并刷新 CK；支持关闭自动完善资料、补签和分享，shareCap 可设周上限
 #!author = TG@ZenMoFiShi
-#!date = 2026-12-24
+#!date = 2026-12-29
 # 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/alittle.snippet（Quantumult X → Loon 转换，2026-12-25）
 
 [Script]
