@@ -205,7 +205,7 @@
       "rewrites": 0,
       "scripts": 3,
       "has_cron": false,
-      "mitm": 2,
+      "mitm": 3,
       "files": [
         "XClean.js"
       ]
@@ -455,6 +455,19 @@
       "mitm": 1,
       "files": [
         "gyrfalcon_unlock.js"
+      ]
+    },
+    {
+      "plugin": "hlyl.plugin",
+      "name": "活力伊利签到",
+      "source": "docs/qx/hlyl.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 1,
+      "files": [
+        "hlyl.js"
       ]
     },
     {
@@ -831,7 +844,7 @@
     },
     {
       "file": "XClean.js",
-      "size": 207368
+      "size": 207664
     },
     {
       "file": "XXCD.js",
@@ -872,6 +885,10 @@
     {
       "file": "hlwxx_remove_ads.js",
       "size": 18047
+    },
+    {
+      "file": "hlyl.js",
+      "size": 22376
     },
     {
       "file": "hongze.js",
