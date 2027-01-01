@@ -718,6 +718,19 @@
       ]
     },
     {
+      "plugin": "wuyouxing.plugin",
+      "name": "无忧行签到与每日任务",
+      "source": "docs/qx/wuyouxing.snippet",
+      "rules": 0,
+      "rewrites": 0,
+      "scripts": 2,
+      "has_cron": true,
+      "mitm": 2,
+      "files": [
+        "wuyouxing.js"
+      ]
+    },
+    {
       "plugin": "wxnwhchd.plugin",
       "name": "皖小能/芜湖充换电 签到",
       "source": "docs/qx/wxnwhchd.snippet",
@@ -953,6 +966,10 @@
     {
       "file": "wetalk.js",
       "size": 22781
+    },
+    {
+      "file": "wuyouxing.js",
+      "size": 51011
     },
     {
       "file": "wxnwhchd.js",

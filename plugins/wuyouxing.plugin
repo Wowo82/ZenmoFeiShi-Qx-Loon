@@ -1,0 +1,13 @@
+#!name = 无忧行签到与每日任务
+#!desc = 无忧行 App 每日签到、浏览/点赞/评论任务与待领奖励领取，自动获取 CK、密码登录凭据自动重登与 autoLogin 保活（开启重写和 MitM 后打开 App「我的」或任务中心一次即可捕获）
+#!author = TG@ZenMoFiShi
+#!date = 2027-01-01
+# 上游仓库：https://github.com/ZenmoFeiShi/Qx ｜ 来源：docs/qx/wuyouxing.snippet（Quantumult X → Loon 转换，2026-12-25）
+
+[Script]
+http-request ^https:\/\/app3\.jegotrip\.com\.cn\/api\/userCenter\/v3\/signIn(\?.*)?$ script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wuyouxing.js, requires-body=true, binary-body-mode=false, timeout=60, tag=无忧行签到与每日任务·请求1, enable=true
+http-request ^https:\/\/app3?\.jegotrip\.com\.cn\/.* script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wuyouxing.js, requires-body=false, binary-body-mode=false, timeout=60, tag=无忧行签到与每日任务·请求2, enable=true
+cron "37 7 * * *" script-path=https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/scripts/wuyouxing.js, tag=无忧行, timeout=600, enable=true
+
+[MITM]
+hostname = app.jegotrip.com.cn, app3.jegotrip.com.cn

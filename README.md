@@ -1,7 +1,7 @@
 # ZenmoFeiShi/Qx → Loon 转换版（非官方）
 
 > **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx)（作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)）
-> **基准版本**：上游 `main` 分支 commit [`d737ac8`](https://github.com/ZenmoFeiShi/Qx/commit/d737ac8c3f3311cdd3d74e3b25aed5ee1ea0da53)（2026-12-30 同步）
+> **基准版本**：上游 `main` 分支 commit [`14d1aa6`](https://github.com/ZenmoFeiShi/Qx/commit/14d1aa674e78486cc9b52b396559ac6d39ca116a)（2027-01-01 同步）
 > **性质**：本仓库是上游仓库的**第三方 Quantumult X → Loon 转换版，非上游作者官方发布**，与上游作者无隶属关系。
 > **版权**：规则与脚本的原始版权归上游作者及原脚本作者（怎么肥事、app2smile、可莉、TG@ZenmoFiShi 等，详见上游 README）所有；上游仓库未附带 LICENSE 文件，本仓库仅做格式转换，仅供学习与个人使用，请勿用于商业用途。
 
@@ -11,7 +11,7 @@
 
 把上游仓库 **全部** 内容转换为 Loon 可直接使用的格式：
 
-- 上游 **57 个 `.snippet`**（29 个顶层 + 28 个 `docs/qx/`）→ `plugins/` 下 `62 个 .plugin`
+- 上游 **57 个 `.snippet`**（29 个顶层 + 28 个 `docs/qx/`）→ `plugins/` 下 `63 个 .plugin`
 - 上游 **47 个 `.js`** → `scripts/` 下 47 个已注入 QX→Loon 兼容层的脚本
 - 其中 26 个插件带定时任务；`TaskHotBiliVideo.js` 上游没有 `.snippet`，已单独补成 `TaskHotBiliVideo.plugin`
 - `plugins/` 中的 `script-path` 指向本仓库 `scripts/` 的 raw 地址，**可直接在线导入**；`ZenmoFeiShi-Qx-Loon.zip` 为离线包（本地脚本引用）
@@ -80,6 +80,7 @@
 | [WB.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WB.plugin) | 微博净化Qx版 | 规则5 / 重写25 | [`WB.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WB.plugin) |
 | [weigang.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/weigang.plugin) | 卫岗牛奶签到 | 脚本3 / 定时 | [`weigang.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/weigang.plugin) |
 | [wetalk.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wetalk.plugin) | WeTalk 签到与视频奖励 | 脚本2 / 定时 | [`wetalk.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wetalk.plugin) |
+| [wuyouxing.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wuyouxing.plugin) | 无忧行签到与每日任务 | 脚本2 / 定时 | [`wuyouxing.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wuyouxing.plugin) |
 | [wxnwhchd.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wxnwhchd.plugin) | 皖小能/芜湖充换电 签到 | 脚本2 / 定时 | [`wxnwhchd.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wxnwhchd.plugin) |
 | [WxPureDominion.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WxPureDominion.plugin) | WxPureDominion | 重写32 / 脚本2 | [`WxPureDominion.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/WxPureDominion.plugin) |
 | [wytc.plugin](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wytc.plugin) | 芜优停车 签到与积分任务 | 脚本2 / 定时 | [`wytc.plugin`](https://raw.githubusercontent.com/Wowo82/ZenmoFeiShi-Qx-Loon/main/plugins/wytc.plugin) |
@@ -160,7 +161,7 @@
 
 ## 上游与致谢
 
-- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `d737ac8`，2026-12-30）。
+- **上游仓库**：[ZenmoFeiShi/Qx](https://github.com/ZenmoFeiShi/Qx) — 作者 [@ZenmoFeiShi](https://github.com/ZenmoFeiShi)，本仓库的全部规则与脚本均来自该仓库（基准 commit `14d1aa6`，2027-01-01）。
 - 上游仓库内引用的原脚本/规则作者：TG@ZenmoFiShi、怎么肥事、app2smile、可莉 等。
 - 本仓库仅做 Quantumult X → Loon 的格式转换与 API 兼容层适配；如上游更新，欢迎以上游为准。
 
@@ -169,8 +170,8 @@
 ```
 ZenmoFeiShi-Qx-Loon/
 ├── README.md                 # 本文件（含上游仓库说明与插件导入地址）
-├── plugins/                  # 62 个 .plugin，脚本走本仓库 scripts/ 的 raw 地址（在线导入用）
-├── scripts/                  # 51 个已注入 QX→Loon 兼容层的 JS
+├── plugins/                  # 63 个 .plugin，脚本走本仓库 scripts/ 的 raw 地址（在线导入用）
+├── scripts/                  # 52 个已注入 QX→Loon 兼容层的 JS
 ├── tools/                    # 转换器、同步脚本与验证工具
 ├── .github/workflows/        # 定时同步上游（GitHub Actions）
 ├── .upstream_commit          # 当前同步的上游 commit
